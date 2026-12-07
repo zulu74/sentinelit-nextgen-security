@@ -1,0 +1,7 @@
+[
+  {"cve": "CVE-2021-44228", "cvss": 10.0, "asset": "web-01"},
+  {"cve": "CVE-2099-0001", "cvss": 9.8,  "asset": "db-01"},
+  {"cve": "CVE-2099-0002", "cvss": 6.5,  "asset": "app-02"},
+  {"cve": "CVE-2099-0003", "cvss": 7.5,  "asset": "app-03"},
+  {"cve": "CVE-2099-0004", "asset": "printer"}
+]
