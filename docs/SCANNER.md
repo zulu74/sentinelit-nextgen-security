@@ -1,11 +1,10 @@
-# Military-Grade Vulnerability Scanner
+# Vulnerability scan pipeline (design)
 
 ## Overview
 
-6-layer security assessment pipeline aligned with the NIST NVD April 15, 2026 overhaul.
-Built using nmap, Nikto, WhatWeb, OpenVAS, CISA KEV, and FIRST.org EPSS.
+6-layer assessment pipeline design built around open-source tools: nmap, Nikto, WhatWeb, OpenVAS, CISA KEV, and FIRST.org EPSS.
 
-## Usage
+## Usage (on the server, not in this repo)
 
 ```bash
 # Scan a domain
@@ -22,7 +21,7 @@ curl -X POST https://sentinelitnextgen.co.za/api/siem/domain-scan \
   }'
 ```
 
-## Sample Output
+## Sample output (illustrative)
 
 ```json
 {
@@ -50,18 +49,18 @@ curl -X POST https://sentinelitnextgen.co.za/api/siem/domain-scan \
 - OS fingerprinting
 
 ### Layer 3 — Web Application
-- Nikto 2.1.5 — 6,700+ vulnerability checks
+- Nikto web-server checks
 - WhatWeb technology fingerprinting
 - HTTP security header analysis (HSTS, CSP, X-Frame-Options, etc.)
 - SSL/TLS audit (cipher strength, version, expiry)
 
 ### Layer 4 — CVE Intelligence
-- CISA KEV cross-reference (1,569 actively exploited CVEs)
+- CISA KEV cross-reference (actively exploited CVEs)
 - EPSS score lookup via FIRST.org API
 - Service version → CVE pattern matching
 - nmap NSE CVE extraction
 
-### Layer 5 — NIST Risk-Based Prioritisation
+### Layer 5: Risk-based prioritisation (implemented in this repo)
 ```
 P0 KEV match      → risk_score: 100 (fix today)
 P1 EPSS ≥ 70%     → risk_score: 90  (fix this week)
@@ -78,17 +77,17 @@ P6 Info           → risk_score: 5
 - HIGH/CRITICAL findings logged to SIEM
 - Available at password-protected URL
 
-## Why CVSS Alone Is No Longer Enough
+## Why CVSS alone is not enough
 
-> "CVE submissions increased 263% between 2020 and 2025. We don't expect this trend
-> to let up anytime soon." — NIST, April 15, 2026
+On 15 April 2026 NIST announced it would narrow NVD enrichment because CVE
+submissions had risen 263% between 2020 and 2025
+([NIST announcement](https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth)).
+NIST prioritises enrichment for CVEs in CISA KEV and certain critical software.
+That is NIST's triage policy for its own workload, **not** an adopted scoring
+model; the KEV + EPSS + CVSS ordering used here is my own design, implemented
+and tested in [`src/sentinelit_triage`](../src/sentinelit_triage).
 
-Only **1% of CVEs** are ever exploited in the wild.
-A CVSS 9.8 with 0.1% EPSS is less dangerous than a CVSS 6.5 with 94% EPSS.
-
-SentinelIT uses three signals:
-- **KEV** — is it being exploited right now?
-- **EPSS** — what is the probability of exploitation in the next 30 days?
-- **CVSS** — what is the theoretical maximum impact?
-
-This is the model NIST adopted on April 15, 2026. SentinelIT was built for it.
+The three signals answer different questions:
+- **KEV**: is it being exploited right now?
+- **EPSS**: what is the probability of exploitation in the next 30 days?
+- **CVSS**: what is the worst-case impact?

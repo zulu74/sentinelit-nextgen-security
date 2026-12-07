@@ -1,253 +1,85 @@
-# sentinelit-nextgen-security
-Enterprise cybersecurity SaaS platform — SIEM, military-grade scanner, OT/ICS security, NIS2/ISO27001 compliance
-# SentinelIT NextGen Security — Enterprise Cybersecurity Platform
+# SentinelIT NextGen: Security Platform Reference
 
-[![Live Platform](https://img.shields.io/badge/Live-sentinelitnextgen.co.za-00d28c?style=flat-square)](https://sentinelitnextgen.co.za)
-[![ISO 27001](https://img.shields.io/badge/ISO%2027001-100%25%20Compliant-00d28c?style=flat-square)](#compliance)
-[![NIS2](https://img.shields.io/badge/NIS2-90%25%20Compliant-00d28c?style=flat-square)](#compliance)
-[![License](https://img.shields.io/badge/License-Proprietary-blue?style=flat-square)](#)
+[![CI](https://github.com/zulu74/sentinelit-nextgen-security/actions/workflows/ci.yml/badge.svg)](https://github.com/zulu74/sentinelit-nextgen-security/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
 
-> Production cybersecurity SaaS platform built from scratch — three product suites, 249+ modules, 99.9% uptime over eight years without a breach.
+A solo-built security platform project: SIEM, vulnerability scanning, multi-tenant
+SOC portal and OT/ICS monitoring. **Honest status:** it is a personal engineering
+project at [sentinelitnextgen.co.za](https://sentinelitnextgen.co.za). It has **no customers and no
+certifications**. It exists to show how I design, build and reason about security systems.
 
----
+This repository holds the part I can publish and prove with tests, plus the design documents for the rest.
 
-## Platform Overview
+## The working code: `sentinelit-triage`
 
-SentinelIT Guardian is a full-stack enterprise cybersecurity platform covering:
+Vulnerability scanners return thousands of findings, and CVSS alone says little
+about which ones attackers actually use. This tool ranks findings with three public signals:
 
-- **AI-Powered SIEM** — real-time event correlation, threat scoring, auto-block on score ≥ 80
-- **Military-Grade Vulnerability Scanner** — 6-layer assessment with NIST risk-based prioritisation (KEV + EPSS + CVSS)
-- **Multi-Tenant SOC Portal** — per-client isolation, live agent, branded dashboards
-- **Industrial OT/ICS Security** — 12 protocols including S7comm, IEC 61850, HART-IP (Dragos covers 6)
-- **Automated Compliance** — NIS2 (90%), ISO 27001 (100%), Cyber Essentials (80%) — weekly auto-generated reports
-- **Web Application Firewall** — OWASP CRS, 921 rules, ModSecurity on Nginx
-
----
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                  sentinelitnextgen.co.za                     │
-│                  Azure VM · Ubuntu 24.04 LTS                 │
-├─────────────────────────────────────────────────────────────┤
-│  Nginx (SSL/TLS) + ModSecurity WAF (OWASP CRS 921 rules)    │
-├──────────────┬──────────────┬──────────────┬────────────────┤
-│  Flask SIEM  │  Tenant API  │  Secure API  │  Industrial    │
-│  API :5001   │  :5002       │  :5000       │  Core          │
-├──────────────┴──────────────┴──────────────┴────────────────┤
-│  SQLite SIEM DB · Tenant DB · PostgreSQL                     │
-├─────────────────────────────────────────────────────────────┤
-│  CRON: HIDS · FIM · Honeypot · Auto-block · WAF Monitor     │
-│        Compliance Reports · Threat Digest · Vuln Scanner     │
-└─────────────────────────────────────────────────────────────┘
-```
-
----
-
-## Product Suites
-
-### Professional (60 modules)
-- Container image scanning (CISA KEV + NVD + Exploit-DB)
-- ML-powered vulnerability ranking by exploitation probability
-- Real-time threat dashboard
-- Basic compliance reporting
-
-### Enterprise (90+ modules)
-- Full SIEM with AI-powered correlation (28,000+ events processed)
-- Multi-tenant SOC portal — per-client agent and isolated dashboard
-- Military-grade domain/IP scanner (6 layers, NIST model)
-- NIS2 / ISO 27001 / Cyber Essentials automated reports
-- Auto-block engine — threat score ≥ 80 triggers instant firewall block
-- Daily AI threat digest via email
-- IP geo-reputation enrichment (FIRST.org EPSS integration)
-- OpenVAS integration — 95,086 CVE signatures
-- Honeypot deception layer
-- Web Application Firewall (OWASP CRS)
-
-### Industrial (99+ modules)
-- 12 industrial protocol monitoring (vs Dragos's 6):
-  - Standard: Modbus TCP, OPC UA, DNP3, EtherNet/IP, PROFINET, BACnet
-  - Exclusive: S7comm (Siemens), FINS (Omron), MELSEC (Mitsubishi), IEC 61850, CODESYS, HART-IP
-- PLC security monitoring with AI process learning
-- Digital twin attack simulation
-- Safety-security convergence
-- IEC 62443 compliance
-
----
-
-## Military-Grade Vulnerability Scanner
-
-Aligned with **NIST NVD April 15, 2026 overhaul** — CVE submissions increased 263% between 2020–2025. CVSS-only scoring is no longer sufficient.
-
-### 6-Layer Assessment Pipeline
-
-```
-Layer 1: Reconnaissance    — DNS, SPF/DMARC, zone transfer, WHOIS/ASN
-Layer 2: Port Discovery    — nmap -sV --script=vuln, OS detection, NSE CVE scripts
-Layer 3: Web Application   — Nikto (6,700+ checks), WhatWeb, SSL/TLS audit, HTTP headers
-Layer 4: CVE Intelligence  — CISA KEV (1,569 CVEs), EPSS from FIRST.org, service matching
-Layer 5: Prioritisation    — NIST risk-based model (KEV + EPSS + CVSS)
-Layer 6: Report & Output   — Branded PDF, SIEM integration, email delivery
-```
-
-### Risk-Based Prioritisation Model
-
-```
-P0 — KEV confirmed     → Actively exploited in the wild (fix today)
-P1 — EPSS > 70%        → High exploitation probability in 30 days
-P2 — CVSS 9+ EPSS 30%  → Critical severity with real exploitation likelihood  
-P3 — CVSS 7+ EPSS 10%  → High severity with notable exploitation risk
-P4 — CVSS 7+ only      → High theoretical severity, low real-world data
-P5 — Low               → Monitor and patch in next maintenance cycle
-P6 — Info              → No current exploitation evidence
-```
-
-> A CVSS 9.8 with 0.1% EPSS ranks **below** a CVSS 6.5 with 94% EPSS.
-> Only 1% of CVEs are ever exploited in the wild — this scanner finds those 1%.
-
----
-
-## Compliance
-
-| Framework | Score | Details |
+| Signal | Source | Question it answers |
 |---|---|---|
-| ISO 27001 | **100%** | All 10 control domains verified — auto-generated weekly |
-| NIS2 Directive | **90%** | 9 of 10 Article 21 controls satisfied |
-| Cyber Essentials | **80%** | UK NCSC framework verified |
+| KEV | [CISA Known Exploited Vulnerabilities](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Is it being exploited now? |
+| EPSS | [FIRST.org](https://www.first.org/epss/) | How likely is exploitation in the next 30 days? |
+| CVSS | NVD / vendors | How bad if it is exploited? |
 
-Reports auto-generated every Monday and available at `/reports/` (password protected).
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Cloud | Azure VM (Ubuntu 24.04 LTS) |
-| Web Server | Nginx 1.24 + ModSecurity WAF (OWASP CRS) |
-| Application | Python 3.12 / Flask / Gunicorn |
-| SIEM Database | SQLite (28,000+ events) |
-| Vulnerability Scanner | nmap, Nikto, WhatWeb, OpenVAS (95,086 CVEs) |
-| Threat Intel | CISA KEV, FIRST.org EPSS, NVD API |
-| IaC | Terraform, Azure CLI |
-| SSL/TLS | Let's Encrypt (auto-renew) |
-| Email | Gmail SMTP (threat digests, scan reports) |
-| Industrial | Custom Python — 12 protocol monitors |
-| AI | Anthropic Claude API (SOC briefings) |
-
----
-
-## Key Technical Achievements
-
-- **99.9% uptime** over 8 years without a security breach
-- **90% reduction in false positives** via AI-powered event classification
-- **90% reduction in MTTR** through automated incident response
-- **85% reduction in manual audit time** via automated compliance engine
-- **3 IPs auto-blocked** within first 24 hours of auto-block deployment
-- **28,000+ security events** processed and correlated
-- **1,569 CISA KEV CVEs** cross-referenced on every scan
-- **921 OWASP CRS rules** blocking SQLi, XSS, and injection attacks
-
----
-
-## Security Architecture
-
-```
-Internet
-    │
-    ▼
-[Nginx + ModSecurity WAF]  ← 921 OWASP rules block SQLi/XSS/injection
-    │
-    ▼
-[nftables Firewall]        ← 5 network zones, auto-block engine
-    │
-    ▼
-[Flask APIs]               ← Rate limiting, API key auth, input validation
-    │
-    ▼
-[SIEM Core]                ← Event correlation, threat scoring, alerting
-    │
-    ├── HIDS               ← File integrity + system monitoring
-    ├── Honeypot           ← Deception layer (zero false positives)
-    ├── FIM                ← Critical file change detection
-    ├── Network Monitor    ← Connection analysis
-    └── Auto-Block         ← Score ≥ 80 = instant block
-```
-
----
-
-## Pricing
-
-| Plan | Price | Modules |
+| Priority | Rule (first match wins) | Action |
 |---|---|---|
-| Professional | £495/month | 60 modules |
-| Enterprise | £1,995/month | 90+ modules |
-| Industrial | £4,995/month | 99+ modules (OT/ICS) |
+| P0 | In CISA KEV | Fix today |
+| P1 | EPSS ≥ 0.70 | Fix this week |
+| P2 | CVSS ≥ 9.0 and EPSS ≥ 0.30 | Fix this sprint |
+| P3 | CVSS ≥ 7.0 and EPSS ≥ 0.10 | Schedule soon |
+| P4 | CVSS ≥ 7.0 | Schedule, low real-world evidence |
+| P5 | CVSS > 0 | Next maintenance cycle |
+| P6 | No usable score | Informational |
 
-**78% lower cost than Dragos + Splunk + Nozomi combined.**
+A CVSS 9.8 with a 0.1% EPSS ranks below a CVSS 6.5 with a 94% EPSS. The thresholds
+are my design choice, not a standard; they are constants in [`model.py`](src/sentinelit_triage/model.py).
 
----
+```console
+$ python -m sentinelit_triage examples/findings.json --kev examples/kev_sample.json --epss examples/epss_sample.csv
+PRI  CVE               CVSS   EPSS KEV  ACTION
+P0   CVE-2021-44228    10.0      - yes  fix today (actively exploited)
+P1   CVE-2099-0002      6.5   0.94      fix this week (very likely exploited)
+P3   CVE-2099-0003      7.5   0.15      schedule soon
+P4   CVE-2099-0001      9.8   0.00      schedule; low real-world evidence
+P6   CVE-2099-0004        -      -      no action; informational
+```
 
-## Live URLs
+The sample feeds in `examples/` are tiny and illustrative. Download the real KEV and EPSS files from the links above.
 
-| URL | Description |
+```bash
+pip install -e ".[dev]"
+pytest -q          # 20 tests, 97% coverage, zero runtime dependencies
+```
+
+Design points worth reading: out-of-range or missing scores are treated as missing
+(never as zero risk), KEV overrides every other signal, and missing EPSS degrades to
+severity-only (P4) rather than being guessed.
+
+## Design documents (not code in this repo)
+
+| Document | Contents |
 |---|---|
-| `sentinelitnextgen.co.za` | Enterprise homepage |
-| `sentinelitnextgen.co.za/audit.html` | **Free military-grade security audit — try it now** |
-| `sentinelitnextgen.co.za/command-center.html` | Unified SOC + Scanner + Compliance |
-| `sentinelitnextgen.co.za/portal` | Multi-tenant client portal |
-| `sentinelitnextgen.co.za/platform.html` | Full pricing and features |
-| `sentinelitnextgen.co.za/siem.html` | Live SOC dashboard (auth required) |
-| `sentinelitnextgen.co.za/reports/` | Compliance reports (auth required) |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | SIEM event flow, multi-tenant isolation, OT protocol scope |
+| [docs/SCANNER.md](docs/SCANNER.md) | The 6-layer scan pipeline and where triage fits |
+| [docs/CONTROL_MAPPING.md](docs/CONTROL_MAPPING.md) | How platform features map to ISO 27001, NIS2 and Cyber Essentials controls (a mapping, not an audit) |
 
----
+The server-side services described there (SIEM API, tenant API, scanner, agent) run
+on my own Azure VM and are not published here yet.
 
-## Project Structure
+## What this is not
 
-```
-sentinelit-command-center/
-├── production-website/
-│   ├── index.html                    # Enterprise homepage
-│   ├── command-center.html           # Unified platform UI
-│   ├── portal/                       # Multi-tenant client portal
-│   ├── agent/                        # Client agent installer
-│   │   ├── sentinelit_agent.py       # Guardian agent v2.0
-│   │   └── install.sh                # One-command Linux installer
-│   └── reports/                      # Auto-generated compliance reports
-├── /opt/sentinelit/bin/
-│   ├── siem_api.py                   # SIEM Flask API (port 5001)
-│   ├── tenant_api.py                 # Multi-tenant API (port 5002)
-│   ├── military_scanner.py           # 6-layer vulnerability scanner
-│   ├── compliance_report.py          # NIS2/ISO27001/CE generator
-│   ├── threat_digest.py              # Daily email digest
-│   ├── auto_block.py                 # Threat score auto-block
-│   ├── honeypot.py                   # Deception layer monitor
-│   ├── hids.py                       # Host intrusion detection
-│   ├── fim.py                        # File integrity monitoring
-│   ├── claude_advisor.py             # AI SOC briefing agent
-│   ├── firewall_manager.py           # nftables automation
-│   └── waf_monitor.py                # WAF → SIEM bridge
-└── /opt/sentinelit/industrial/
-    └── industrial_security_core.py   # 12-protocol OT/ICS monitor
-```
-
----
+- Not a certified or audited product
+- Not in commercial use, and no uptime or breach-free claims are made
+- Not compared against commercial vendors
 
 ## About
 
-Built by **James Zulu** — Cloud Security Engineer, DevSecOps, Founder.
+Built by **James Zulu**, a self-taught cloud-security and DevSecOps engineer in Johannesburg.
+More of my work: [secure-ingest-vault](https://github.com/zulu74/secure-ingest-vault) (post-quantum hybrid encryption, passkeys),
+[secure-cloud-landing-zone](https://github.com/zulu74/secure-cloud-landing-zone),
+[breach-replay-aws](https://github.com/zulu74/breach-replay-aws),
+[nexus-workspace](https://github.com/zulu74/nexus-workspace).
 
-- 8 years building production security infrastructure
-- 38+ certifications across AWS, Azure, Cisco, ISC², Harvard
-- AWS Security Hub, GuardDuty, WAF, Config, CloudTrail in production
-- Wiz, Prisma Cloud, Defender for Cloud CSPM experience
-- UK Partner Visa — no sponsorship required
-
-**Contact:** jameszulu@sentinelitnextgen.co.za  
-**LinkedIn:** linkedin.com/in/jameszulu  
-**Website:** sentinelitnextgen.co.za
-
----
-
-*SentinelIT NextGen Security — sentinelitnextgen.co.za*
+Contact: jameszulu@sentinelitnextgen.co.za

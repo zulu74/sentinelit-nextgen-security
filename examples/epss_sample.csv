@@ -1,0 +1,5 @@
+#model_version:SAMPLE,score_date:SAMPLE (illustrative values, not real EPSS scores)
+cve,epss,percentile
+CVE-2099-0001,0.001,0.10
+CVE-2099-0002,0.94,0.99
+CVE-2099-0003,0.15,0.90
