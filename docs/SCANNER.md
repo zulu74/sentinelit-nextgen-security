@@ -11,7 +11,7 @@
 python3 military_scanner.py target.com your@email.com "Your Name" "Your Org"
 
 # Via API
-curl -X POST https://sentinelitnextgen.co.za/api/siem/domain-scan \
+curl -X POST https://scanner.example.com/api/siem/domain-scan \
   -H "Content-Type: application/json" \
   -d '{
     "target": "target.com",
@@ -30,7 +30,7 @@ curl -X POST https://sentinelitnextgen.co.za/api/siem/domain-scan \
   "risk": "HIGH",
   "sit_score": 640,
   "total_findings": 47,
-  "report_url": "https://sentinelitnextgen.co.za/reports/SIT-SCAN-202604191808.html"
+  "report_url": "https://scanner.example.com/reports/SIT-SCAN-202604191808.html"
 }
 ```
 
