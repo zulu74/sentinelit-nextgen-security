@@ -7,7 +7,7 @@
 
 A solo-built security platform project: SIEM, vulnerability scanning, multi-tenant
 SOC portal and OT/ICS monitoring. **Honest status:** it is a personal engineering
-project at [sentinelitnextgen.co.za](https://sentinelitnextgen.co.za). It has **no customers and no
+project (its website is currently offline). It has **no customers and no
 certifications**. It exists to show how I design, build and reason about security systems.
 
 This repository holds the part I can publish and prove with tests, plus the design documents for the rest.
@@ -82,4 +82,4 @@ More of my work: [secure-ingest-vault](https://github.com/zulu74/secure-ingest-v
 [breach-replay-aws](https://github.com/zulu74/breach-replay-aws),
 [nexus-workspace](https://github.com/zulu74/nexus-workspace).
 
-Contact: jameszulu@sentinelitnextgen.co.za
+Contact: jameszulu1574@gmail.com · Business: zuluzuluinvestments@gmail.com
