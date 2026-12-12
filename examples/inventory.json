@@ -1,0 +1,12 @@
+[
+  {"cve": "CVE-2021-44228", "cvss": 10.0, "asset": "web-01"},
+  {"cve": "CVE-2024-3094",  "cvss": 10.0, "asset": "build-02"},
+  {"cve": "CVE-2023-23397", "cvss": 9.8,  "asset": "mail-01"},
+  {"cve": "CVE-2017-0144",  "cvss": 8.1,  "asset": "file-01"},
+  {"cve": "CVE-2024-6387",  "cvss": 8.1,  "asset": "bastion-01"},
+  {"cve": "CVE-2023-4863",  "cvss": 8.8,  "asset": "app-02"},
+  {"cve": "CVE-2022-0847",  "cvss": 7.8,  "asset": "db-01"},
+  {"cve": "CVE-2021-3156",  "cvss": 7.8,  "asset": "app-03"},
+  {"cve": "CVE-2023-44487", "cvss": 7.5,  "asset": "edge-01"},
+  {"cve": "CVE-2014-0160",  "cvss": 7.5,  "asset": "legacy-01"}
+]
