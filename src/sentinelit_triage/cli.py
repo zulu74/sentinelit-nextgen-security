@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .feeds import load_epss_csv, load_kev_json
 from .model import Finding, rank
+from .report import render_html
 
 
 def build_findings(raw: list[dict], kev: set[str], epss: dict[str, float]) -> list[Finding]:
@@ -32,12 +33,20 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--kev", help="CISA KEV JSON file")
     p.add_argument("--epss", help="FIRST EPSS CSV file")
     p.add_argument("--json", action="store_true", help="machine-readable output")
+    p.add_argument("--html", metavar="FILE", help="also write a self-contained HTML report to FILE")
+    p.add_argument("--title", default="Vulnerability triage report", help="title for the HTML report")
+    p.add_argument("--note", default="", help="short note shown at the top of the HTML report")
     a = p.parse_args(argv)
 
     kev = load_kev_json(a.kev) if a.kev else set()
     epss = load_epss_csv(a.epss) if a.epss else {}
     raw = json.loads(Path(a.findings).read_text(encoding="utf-8"))
     ranked = rank(build_findings(raw, kev, epss))
+
+    if a.html:
+        Path(a.html).write_text(
+            render_html(ranked, title=a.title, source_note=a.note), encoding="utf-8"
+        )
 
     if a.json:
         json.dump(

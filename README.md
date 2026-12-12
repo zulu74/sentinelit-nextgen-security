@@ -50,12 +50,26 @@ The sample feeds in `examples/` are tiny and illustrative. Download the real KEV
 
 ```bash
 pip install -e ".[dev]"
-pytest -q          # 20 tests, 97% coverage, zero runtime dependencies
+pytest -q          # 25 tests, 98% coverage, zero runtime dependencies
 ```
 
 Design points worth reading: out-of-range or missing scores are treated as missing
 (never as zero risk), KEV overrides every other signal, and missing EPSS degrades to
 severity-only (P4) rather than being guessed.
+
+### HTML report and the nightly live page
+
+`--html report.html` also writes a single self-contained page (no JavaScript, no external
+requests, every input value escaped), so the result can be opened from disk or emailed:
+
+```bash
+python -m sentinelit_triage examples/inventory.json --kev kev.json --epss epss.csv --html report.html
+```
+
+The workflow `.github/workflows/pages.yml` runs this every night against the made-up
+inventory in `examples/inventory.json`, using the real, current CISA KEV catalogue and FIRST EPSS
+scores, and publishes the page with GitHub Pages. The assets are invented; the exploitation
+data is real. To turn it on once: repository **Settings, Pages, Source: GitHub Actions**.
 
 ## Design documents (not code in this repo)
 
