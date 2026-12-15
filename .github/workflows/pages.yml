@@ -44,7 +44,7 @@ jobs:
             --title "SentinelIT live triage report" \
             --note "Sample inventory (made-up assets and well-known CVEs). KEV and EPSS data are the real, current feeds, refreshed every night." \
             > /dev/null
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: site
