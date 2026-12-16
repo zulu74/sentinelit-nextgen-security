@@ -2,7 +2,8 @@ name: Live report
 
 # Builds a triage report every night from the sample inventory in examples/inventory.json,
 # using the real, current CISA KEV catalogue and FIRST EPSS scores, and publishes it
-# to GitHub Pages. The inventory is made-up; the KEV and EPSS data are real.
+# to GitHub Pages under /report/. The home page (home/index.html) is served at /.
+# The inventory is made-up; the KEV and EPSS data are real.
 on:
   schedule:
     - cron: "17 3 * * *"
@@ -37,10 +38,11 @@ jobs:
           gunzip -f feeds/epss.csv.gz
       - name: Render report
         run: |
-          mkdir -p site
+          mkdir -p site/report
+          cp home/index.html site/index.html
           python -m sentinelit_triage examples/inventory.json \
             --kev feeds/kev.json --epss feeds/epss.csv \
-            --html site/index.html \
+            --html site/report/index.html \
             --title "SentinelIT live triage report" \
             --note "Sample inventory (made-up assets and well-known CVEs). KEV and EPSS data are the real, current feeds, refreshed every night." \
             > /dev/null

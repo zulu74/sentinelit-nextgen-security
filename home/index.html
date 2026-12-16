@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>James Zulu | Cloud security and DevSecOps</title>
+<meta name="description" content="Self-taught cloud-security and DevSecOps engineer in Johannesburg. Security projects with tests, CI and honest documentation, plus a live vulnerability triage report.">
+<meta property="og:title" content="James Zulu | Cloud security and DevSecOps">
+<meta property="og:description" content="Security projects with tests, CI and honest documentation, plus a live vulnerability triage report.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sentinelitnextgen.site/">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#14181f;--mut:#5b6573;--line:#d9dee5;--card:#f5f7fa;--acc:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1319;--fg:#e8ecf2;--mut:#9aa5b4;--line:#27303c;--card:#171d26;--acc:#8fb8f0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 56px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.15rem;margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.lead{font-size:1.1rem;color:var(--mut);margin:0 0 20px;max-width:62ch}
+a{color:var(--acc)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.btn{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;color:var(--fg);font-weight:600}
+.btn:hover,.btn:focus-visible{border-color:var(--acc)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.grid{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:1rem}
+.card p{margin:0;color:var(--mut)}
+.card a.name{color:var(--fg);text-decoration:none}
+.card a.name:hover{text-decoration:underline}
+.tag{display:inline-block;margin-left:6px;padding:0 8px;border:1px solid var(--line);border-radius:99px;font-size:.75rem;color:var(--mut);font-weight:400;vertical-align:middle}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.stack{color:var(--mut)}
+footer{color:var(--mut);font-size:.85rem;margin-top:40px}
+@media (min-width:700px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+<h1>James Zulu</h1>
+<p class="lead">Self-taught cloud-security and DevSecOps engineer in Johannesburg. I build security systems end to end, then write down what I tested and what I did not.</p>
+<div class="links">
+<a class="btn primary" href="/report/">Live triage report</a>
+<a class="btn" href="https://github.com/zulu74">GitHub</a>
+<a class="btn" href="https://learn.microsoft.com/en-us/users/jameszulu-0306/transcript/d9ke6cg2wqr051y">Microsoft Learn transcript</a>
+</div>
+
+<h2>Projects</h2>
+<div class="grid">
+<div class="card wide">
+<h3><a class="name" href="https://github.com/zulu74/sentinelit-nextgen-security">sentinelit-nextgen-security</a><span class="tag">live report</span></h3>
+<p>Risk-based vulnerability triage that combines CISA KEV, EPSS and CVSS into priority levels P0 to P6. Includes tests, CI and design documents for a SIEM and SOC platform. <a href="/report/">See the report it publishes every night.</a></p>
+</div>
+<div class="card">
+<h3><a class="name" href="https://github.com/zulu74/secure-ingest-vault">secure-ingest-vault</a></h3>
+<p>Post-quantum hybrid encryption (X25519 and ML-KEM), sessions with step-up authentication and WebAuthn passkeys. 186 tests, about 97% coverage, written decision records.</p>
+</div>
+<div class="card">
+<h3><a class="name" href="https://github.com/zulu74/secure-cloud-landing-zone">secure-cloud-landing-zone</a></h3>
+<p>Hardened AWS landing zone with policy checks that run in CI.</p>
+</div>
+<div class="card">
+<h3><a class="name" href="https://github.com/zulu74/breach-replay-aws">breach-replay-aws</a></h3>
+<p>Replays cloud-breach scenarios to test whether detection catches them.</p>
+</div>
+<div class="card">
+<h3><a class="name" href="https://github.com/zulu74/nexus-workspace">nexus-workspace</a></h3>
+<p>Microservice workspace with tests and CI.</p>
+</div>
+</div>
+
+<h2>How I work</h2>
+<ul>
+<li>Threat model first, then code, then tests that try to break it.</li>
+<li>CI on every repository, actions pinned to commit SHAs, Dependabot on.</li>
+<li>READMEs say what is real, what is simulated and what is untested.</li>
+<li>Architecture decisions are written down.</li>
+</ul>
+
+<h2>Stack</h2>
+<p class="stack">Python &middot; AWS &middot; Azure &middot; Terraform &middot; GitHub Actions &middot; Flask &middot; Linux &middot; Nginx &middot; nmap &middot; MITRE ATT&amp;CK</p>
+
+<footer>
+<p>SentinelIT NextGen is my own solo engineering project. It has no customers and is not a commercial product. The sample inventory in the live report is made up; the CISA KEV and EPSS data are real and refreshed nightly.</p>
+<p>Open to cloud security and DevSecOps roles. The easiest way to reach me is through <a href="https://github.com/zulu74">GitHub</a>.</p>
+</footer>
+</main>
+</body>
+</html>
