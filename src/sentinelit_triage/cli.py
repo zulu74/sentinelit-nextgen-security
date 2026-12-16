@@ -36,6 +36,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--html", metavar="FILE", help="also write a self-contained HTML report to FILE")
     p.add_argument("--title", default="Vulnerability triage report", help="title for the HTML report")
     p.add_argument("--note", default="", help="short note shown at the top of the HTML report")
+    p.add_argument("--theme", choices=["auto", "dark"], default="auto",
+                   help="HTML theme: follow the reader's setting (auto) or always dark")
+    p.add_argument("--back-link", metavar="URL", default="",
+                   help="add a back link at the top of the HTML report")
+    p.add_argument("--back-label", default="Back", help="text of the back link")
     a = p.parse_args(argv)
 
     kev = load_kev_json(a.kev) if a.kev else set()
@@ -45,7 +50,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.html:
         Path(a.html).write_text(
-            render_html(ranked, title=a.title, source_note=a.note), encoding="utf-8"
+            render_html(
+                ranked, title=a.title, source_note=a.note, theme=a.theme,
+                back_href=a.back_link, back_label=a.back_label,
+            ),
+            encoding="utf-8",
         )
 
     if a.json:

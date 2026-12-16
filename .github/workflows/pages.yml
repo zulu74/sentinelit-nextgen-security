@@ -39,11 +39,12 @@ jobs:
       - name: Render report
         run: |
           mkdir -p site/report
-          cp home/index.html site/index.html
+          cp home/index.html home/style.css home/space.js site/
           python -m sentinelit_triage examples/inventory.json \
             --kev feeds/kev.json --epss feeds/epss.csv \
             --html site/report/index.html \
             --title "SentinelIT live triage report" \
+            --theme dark --back-link / --back-label "James Zulu" \
             --note "Sample inventory (made-up assets and well-known CVEs). KEV and EPSS data are the real, current feeds, refreshed every night." \
             > /dev/null
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
