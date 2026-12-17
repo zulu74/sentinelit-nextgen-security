@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04060a">
+<title>James Zulu | Cloud security and DevSecOps</title>
+<meta name="description" content="Self-taught cloud-security and DevSecOps engineer in Johannesburg. Security projects with tests, CI and honest documentation, plus a live vulnerability triage report.">
+<meta property="og:title" content="James Zulu | Cloud security and DevSecOps">
+<meta property="og:description" content="Security projects with tests, CI and honest documentation, plus a live vulnerability triage report.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sentinelitnextgen.site/">
+<link rel="stylesheet" href="style.css">
+<script src="space.js" defer></script>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+<header class="hero">
+<canvas id="globe" aria-hidden="true"></canvas>
+<div class="hero-text">
+<p class="eyebrow">Cloud security &middot; DevSecOps</p>
+<h1>James Zulu</h1>
+<p class="lead">Self-taught engineer in Johannesburg. I build security systems end to end, then write down what I tested and what I did not.</p>
+<p class="status"><span class="dot" aria-hidden="true"></span>Live report, refreshed every night</p>
+<div class="links">
+<a class="btn primary" href="/report/">Live triage report</a>
+<a class="btn" href="https://github.com/zulu74">GitHub</a>
+<a class="btn" href="https://learn.microsoft.com/en-us/users/jameszulu-0306/transcript/d9ke6cg2wqr051y">Microsoft Learn transcript</a>
+</div>
+</div>
+</header>
+
+<section aria-labelledby="projects">
+<h2 id="projects">Projects</h2>
+<div class="grid">
+<article class="card wide">
+<h3><a class="name" href="https://github.com/zulu74/sentinelit-nextgen-security">sentinelit-nextgen-security</a><span class="tag">live report</span></h3>
+<p>Risk-based vulnerability triage that combines CISA KEV, EPSS and CVSS into priority levels P0 to P6. Includes tests, CI and design documents for a SIEM and SOC platform. <a class="inline" href="/report/">See the report it publishes every night.</a></p>
+</article>
+<article class="card">
+<h3><a class="name" href="https://github.com/zulu74/secure-ingest-vault">secure-ingest-vault</a></h3>
+<p>Post-quantum hybrid encryption (X25519 and ML-KEM), sessions with step-up authentication and WebAuthn passkeys. 186 tests, about 97% coverage, written decision records.</p>
+</article>
+<article class="card">
+<h3><a class="name" href="https://github.com/zulu74/secure-cloud-landing-zone">secure-cloud-landing-zone</a></h3>
+<p>Hardened AWS landing zone with policy checks that run in CI.</p>
+</article>
+<article class="card">
+<h3><a class="name" href="https://github.com/zulu74/breach-replay-aws">breach-replay-aws</a></h3>
+<p>Replays cloud-breach scenarios to test whether detection catches them.</p>
+</article>
+<article class="card">
+<h3><a class="name" href="https://github.com/zulu74/nexus-workspace">nexus-workspace</a></h3>
+<p>Microservice workspace with tests and CI.</p>
+</article>
+</div>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">How I work</h2>
+<ul class="plain">
+<li>Threat model first, then code, then tests that try to break it.</li>
+<li>CI on every repository, actions pinned to commit SHAs, Dependabot on.</li>
+<li>READMEs say what is real, what is simulated and what is untested.</li>
+<li>Architecture decisions are written down.</li>
+</ul>
+</section>
+
+<section aria-labelledby="stack">
+<h2 id="stack">Stack</h2>
+<p class="stack">Python &middot; AWS &middot; Azure &middot; Terraform &middot; GitHub Actions &middot; Flask &middot; Linux &middot; Nginx &middot; nmap &middot; MITRE ATT&amp;CK</p>
+</section>
+
+<footer>
+<p>SentinelIT NextGen is my own solo engineering project. It has no customers and is not a commercial product. The sample inventory in the live report is made up; the CISA KEV and EPSS data are real and refreshed nightly.</p>
+<p>Open to cloud security and DevSecOps roles. The easiest way to reach me is through <a href="https://github.com/zulu74">GitHub</a>.</p>
+<p class="small">This page runs one small script from this site and loads nothing from anywhere else.</p>
+</footer>
+</main>
+</body>
+</html>

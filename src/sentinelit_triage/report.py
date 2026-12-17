@@ -31,6 +31,14 @@ td.act{white-space:normal}th{color:var(--mut);font-weight:600;font-size:.85rem}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .pri{font-weight:700}footer{color:var(--mut);font-size:.85rem;margin-top:24px}
 a{color:inherit}
+.back{display:inline-block;margin:0 0 16px;color:var(--mut);text-decoration:none;font-size:.9rem}
+.back:hover,.back:focus-visible{text-decoration:underline}
+"""
+
+# Forced dark theme, used when the report is shown inside a dark site.
+_DARK = """
+:root{color-scheme:dark;--bg:#04060a;--fg:#e8ecf2;--mut:#9aa5b4;--line:#27303c;--card:#0d121a;
+--p0:#ff8a80;--p1:#ffa070;--p2:#ffc062;--p3:#d6d86a;--p4:#8fc1e0;--p5:#b4bcc8;--p6:#9aa5b4}
 """
 
 
@@ -44,6 +52,9 @@ def render_html(
     title: str = "Vulnerability triage report",
     source_note: str = "",
     generated_at: datetime | None = None,
+    theme: str = "auto",
+    back_href: str = "",
+    back_label: str = "Back",
 ) -> str:
     """Return a complete HTML document for the ranked findings."""
     when = (generated_at or datetime.now(UTC)).strftime("%Y-%m-%d %H:%M UTC")
@@ -69,13 +80,17 @@ def render_html(
             "</tr>"
         )
 
+    css = _CSS + (_DARK if theme == "dark" else "")
+    back = ""
+    if back_href:
+        back = f'<a class="back" href="{escape(back_href, quote=True)}">&larr; {escape(back_label)}</a>'
     note = f'<p class="note">{escape(source_note)}</p>' if source_note else ""
     return (
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f"<title>{escape(title)}</title><style>{_CSS}</style></head><body><main>"
-        f"<h1>{escape(title)}</h1>"
+        f"<title>{escape(title)}</title><style>{css}</style></head><body><main>"
+        f"{back}<h1>{escape(title)}</h1>"
         f'<p class="sub">Generated {escape(when)} &middot; {len(ranked)} findings</p>'
         f"{note}"
         f'<div class="tiles">{tiles}</div>'

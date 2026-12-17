@@ -4,7 +4,7 @@
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
-[![Live report](https://img.shields.io/badge/live%20report-GitHub%20Pages-blue)](https://sentinelitnextgen.site/)
+[![Live report](https://img.shields.io/badge/live%20report-GitHub%20Pages-blue)](https://sentinelitnextgen.site/report/)
 
 A solo-built security platform project: SIEM, vulnerability scanning, multi-tenant
 SOC portal and OT/ICS monitoring. **Honest status:** it is a personal engineering
@@ -13,7 +13,7 @@ certifications**. It exists to show how I design, build and reason about securit
 
 This repository holds the part I can publish and prove with tests, plus the design documents for the rest.
 
-**See it running:** [the live triage report](https://sentinelitnextgen.site/) is rebuilt every night with the real CISA KEV and FIRST EPSS data, applied to a made-up inventory.
+**See it running:** [the live triage report](https://sentinelitnextgen.site/report/) is rebuilt every night with the real CISA KEV and FIRST EPSS data, applied to a made-up inventory.
 
 ## The working code: `sentinelit-triage`
 
