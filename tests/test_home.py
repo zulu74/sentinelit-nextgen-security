@@ -69,3 +69,9 @@ def test_home_page_respects_reduced_motion():
 def test_home_page_does_not_mention_private_work():
     for f in HOME_DIR.iterdir():
         assert "appsec-orchestrator" not in f.read_text(encoding="utf-8")
+
+
+def test_home_page_links_linkedin_without_tracking_parameters():
+    html = _html()
+    assert html.count("https://www.linkedin.com/in/james-zulu-43153a1b6\"") == 2
+    assert "utm_" not in html
